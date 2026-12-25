@@ -64,3 +64,6 @@ The main disadvantage is that this choice requires the system administrator to p
 ### VM location on disk
 
 Vetu stores all it's files in `~/.vetu/` directory. Local images that you can run are stored in `~/.vetu/vms/`. Remote images are pulled into `~/.vetu/cache/OCIs/`.
+
+## HO HO HO! MERRY CHRISTMASS!
+<!-- advisory-L1 -->
