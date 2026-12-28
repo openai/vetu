@@ -185,7 +185,10 @@ func runRun(cmd *cobra.Command, args []string) error {
 		hvArgs = append(hvArgs, "--platform", "iommu_address_width=39")
 	}
 
-	hv, err := cloudhypervisor.CloudHypervisor(cmd.Context(), hvArgs...)
+	consoleContext, cancelConsole := context.WithCancel(cmd.Context())
+	defer cancelConsole()
+
+	hv, err := cloudhypervisor.CloudHypervisor(consoleContext, hvArgs...)
 	if err != nil {
 		return err
 	}
@@ -214,7 +217,7 @@ func runRun(cmd *cobra.Command, args []string) error {
 	// ensure that it will eventually be killed after some time.
 	hv.WaitDelay = 30 * time.Second
 
-	if err := hv.Run(); err != nil {
+	if err := runWithConsole(hv, os.Stdin, cancelConsole); err != nil {
 		// Context cancellation is not an error
 		if errors.Is(err, context.Canceled) {
 			return nil
