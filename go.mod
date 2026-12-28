@@ -4,6 +4,7 @@ go 1.25.0
 
 require (
 	github.com/avast/retry-go/v4 v4.7.0
+	github.com/creack/pty v1.1.18
 	github.com/distribution/reference v0.6.0
 	github.com/docker/cli v29.3.0+incompatible
 	github.com/dustin/go-humanize v1.0.1
